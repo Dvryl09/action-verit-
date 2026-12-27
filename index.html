@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Action ou Vérité — Édition Couple & Chic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Action ou Vérité</h1>
+    <p class="subtitle">Édition Couple & Chic — Alternance garantie</p>
+
+    <div id="setup-screen">
+        <div class="section-box">
+            <div class="section-title">1. Les partenaires (min. 2)</div>
+            <div class="input-group">
+                <input type="text" id="player-input" placeholder="Prénom..." onkeydown="if(event.key === 'Enter'){ event.preventDefault(); ajouterJoueur(); }">
+                <button type="button" class="btn-add" onclick="ajouterJoueur()">+</button>
+            </div>
+            <div id="player-list" class="player-list"></div>
+        </div>
+
+        <div class="section-box">
+            <div class="section-title">2. Ajouter tes propres Actions & Vérités</div>
+            <div class="input-group">
+                <select id="custom-type">
+                    <option value="action">Action</option>
+                    <option value="verite">Vérité</option>
+                </select>
+                <input type="text" id="custom-text" placeholder="Ton gage ou ta question intime..." onkeydown="if(event.key === 'Enter'){ event.preventDefault(); ajouterDefiPerso(); }">
+                <button type="button" class="btn-add" onclick="ajouterDefiPerso()">+</button>
+            </div>
+            <div class="custom-footer">
+                <span class="custom-stats" id="custom-stats">0 défi personnalisé enregistré</span>
+                <button type="button" class="btn-clear" onclick="effacerDefisPerso()">Effacer</button>
+            </div>
+        </div>
+
+        <div class="section-box">
+            <div class="section-title">3. Ambiance du jeu</div>
+            <select id="categorie" style="width: 100%;">
+                <option value="couple_torride">💋 Couple Intime & Torride (+ mes défis)</option>
+                <option value="couple_romantique">❤️ Couple Sensuel & Romantique (+ mes défis)</option>
+                <option value="perso_uniquement">🔒 Uniquement mes défis personnalisés</option>
+            </select>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="commencerPartie()">Lancer la soirée</button>
+    </div>
+
+    <div id="game-screen" style="display: none;">
+        <div class="turn-banner">
+            Tour de : <strong id="current-player"></strong>
+        </div>
+        <p class="rule-note" id="next-hint">Premier tour : hasard total</p>
+
+        <div class="wheel-wrapper">
+            <div class="pointer"></div>
+            <div id="wheel" class="wheel">
+                <span class="wheel-label l1">Action</span>
+                <span class="wheel-label l2">Vérité</span>
+                <span class="wheel-label l3">Action</span>
+                <span class="wheel-label l4">Vérité</span>
+            </div>
+        </div>
+
+        <button type="button" id="spin-btn" class="btn-primary" onclick="tournerRoue()">🎡 Tourner la roue</button>
+
+        <div class="card">
+            <span id="type-badge" class="badge" style="display: none;"></span>
+            <p id="affichage" class="question-text">Tourne la roue pour découvrir ton gage !</p>
+        </div>
+
+        <button type="button" class="btn-secondary" onclick="retourAccueil()">⚙️ Modifier prénoms / défis</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
